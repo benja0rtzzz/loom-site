@@ -1,0 +1,42 @@
+# Loom
+
+> A goal-directed reasoning framework. The model proposes; deterministic code disposes.
+
+- Loom is a Python framework (uv, FastAPI, SQLite). An agent is one YAML file, a *bundle*.
+- The model never executes anything: it proposes, and Loom validates, gates and runs.
+- Every page is also served as Markdown: append `.md` to its URL.
+
+Pages, as Markdown:
+
+- [Introduction](https://benja0rtzzz.github.io/loom-site/getting-started/introduction.md): What Loom is, and the one rule it is built around.
+- [Installation](https://benja0rtzzz.github.io/loom-site/getting-started/installation.md): Install Loom and connect a model.
+- [Quickstart](https://benja0rtzzz.github.io/loom-site/getting-started/quickstart.md): Build a budget-watching agent in one YAML file, turn a cycle and approve its proposal.
+- [Bundles](https://benja0rtzzz.github.io/loom-site/concepts/bundles.md): One YAML file declares an agent. The engine has no domain logic of its own.
+- [The cycle](https://benja0rtzzz.github.io/loom-site/concepts/the-cycle.md): Consume, evaluate, and only then maybe reason. One cycle is one turn of an agent.
+- [Safety pipeline](https://benja0rtzzz.github.io/loom-site/concepts/safety-pipeline.md): Propose, validate, approve, execute. Nothing un-validated runs.
+- [Observations](https://benja0rtzzz.github.io/loom-site/concepts/observations.md): Every source becomes the same normalized shape, declared in the bundle.
+- [Audit ledger](https://benja0rtzzz.github.io/loom-site/concepts/audit-ledger.md): Every cycle, call, proposal and approval, in an append-only SQLite table.
+- [Goal agents](https://benja0rtzzz.github.io/loom-site/agents/goal-agents.md): Agents that watch data on a heartbeat and act when a goal goes off target.
+- [Chat agents](https://benja0rtzzz.github.io/loom-site/agents/chat-agents.md): Serve many customer conversations over shared data, with a person able to take over.
+- [Coding workers](https://benja0rtzzz.github.io/loom-site/agents/coding-workers.md): Drive Claude Code, Codex or Loom's own coder in a git worktree, under Loom's gate.
+- [Agent trees](https://benja0rtzzz.github.io/loom-site/agents/agent-trees.md): A parent agent spawns children with narrower capabilities and stricter approval.
+- [Models](https://benja0rtzzz.github.io/loom-site/guides/models.md): Connect any model, cloud or local, through the bundle's inference block.
+- [Connect data](https://benja0rtzzz.github.io/loom-site/guides/data-sources.md): Bring data in from files, Singer taps, or an app pushing records over the API.
+- [Capabilities](https://benja0rtzzz.github.io/loom-site/guides/capabilities.md): Declare what an agent may do, bind it to code, and choose who approves it.
+- [Notifications](https://benja0rtzzz.github.io/loom-site/guides/notifications.md): Alert a person when a condition holds. Loom decides when, never the model.
+- [Security model](https://benja0rtzzz.github.io/loom-site/deploy/security.md): What the approval gate guarantees, and what it does not. Read before serving the API.
+- [Run on macOS](https://benja0rtzzz.github.io/loom-site/deploy/launchd.md): Let launchd turn the heartbeat and keep the API up.
+- [Embed Loom](https://benja0rtzzz.github.io/loom-site/deploy/embedding.md): Run Loom inside an app, including on iPhone, with the same answers as on a Mac.
+- [Bundle schema](https://benja0rtzzz.github.io/loom-site/reference/bundle-schema.md): Every field a bundle can set, generated from Loom's own models.
+- [Agent API](https://benja0rtzzz.github.io/loom-site/reference/api.md): Every route an agent serves over HTTP.
+- [CLI](https://benja0rtzzz.github.io/loom-site/reference/cli.md): The commands Loom ships.
+
+## Documentation Sets
+
+- [Abridged documentation](https://benja0rtzzz.github.io/loom-site/llms-small.txt): a compact version of the documentation for Loom, with non-essential content removed
+- [Complete documentation](https://benja0rtzzz.github.io/loom-site/llms-full.txt): the full documentation for Loom
+
+## Notes
+
+- The complete documentation includes all content from the official documentation
+- The content is automatically generated from the same source as the official documentation
