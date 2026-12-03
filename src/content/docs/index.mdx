@@ -1,0 +1,62 @@
+---
+title: Loom
+description: A goal-directed reasoning framework. The model proposes; deterministic code disposes.
+template: splash
+hero:
+  tagline: Agents you can trust with real actions. Plain code senses, checks and acts. The model only proposes, and nothing runs until Loom has validated and approved it.
+  actions:
+    - text: Get started
+      link: /loom-site/getting-started/introduction/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/benja0rtzzz/loom
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## The model proposes. Deterministic code disposes.
+
+<CardGrid>
+  <Card title="Proposals, never actions" icon="approve-check">
+    The model's output is a proposal. Loom checks it against the capabilities you declared, applies an
+    approval policy, and only then runs it. One that needs a person waits for them.
+  </Card>
+  <Card title="One YAML file per agent" icon="document">
+    A bundle names the goal, the data sources, the measures, the capabilities and the model. Swap the
+    bundle, and the same engine becomes a different agent.
+  </Card>
+  <Card title="Headless by design" icon="puzzle">
+    An agent is a JSON API over HTTP, with a live stream. Apps are its clients, and an app can embed
+    Loom, even inside an iPhone app.
+  </Card>
+  <Card title="Everything on the record" icon="list-format">
+    Observations, decisions and every action land in SQLite, in an append-only audit ledger you can
+    query.
+  </Card>
+</CardGrid>
+
+## What you can build
+
+<CardGrid>
+  <LinkCard title="Goal agents" href="/loom-site/agents/goal-agents/" description="Watch data on a heartbeat and act when a goal goes off target." />
+  <LinkCard title="Chat agents" href="/loom-site/agents/chat-agents/" description="Serve many conversations over shared data, with a person able to take over." />
+  <LinkCard title="Coding workers" href="/loom-site/agents/coding-workers/" description="Drive Claude Code, Codex or Loom's own coder inside a git worktree." />
+  <LinkCard title="Agent trees" href="/loom-site/agents/agent-trees/" description="A parent spawns children with narrower powers and stricter approval." />
+</CardGrid>
+
+## Any model, any data
+
+<CardGrid>
+  <Card title="Models" icon="rocket">
+    Anthropic, OpenAI, OpenRouter or any OpenAI-compatible server. MLX in process on Apple silicon. The
+    `claude` and `codex` CLIs. Apple Foundation Models on iPhone.
+  </Card>
+  <Card title="Data" icon="seti:json">
+    Files in a folder, any Singer tap, or records an app pushes over the API. Normalization is declared
+    in the bundle, not written as code.
+  </Card>
+</CardGrid>
+
+<LinkCard title="Read the docs as Markdown" href="/loom-site/llms.txt" description="llms.txt and a Markdown copy of every page, for agents and LLMs." />
