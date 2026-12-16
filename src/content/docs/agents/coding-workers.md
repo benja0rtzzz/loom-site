@@ -1,6 +1,6 @@
 ---
 title: Coding workers
-description: Drive Claude Code, Codex or Loom's own coder in a git worktree, under Loom's gate.
+description: Drive Claude Code or Codex in a git worktree, under Loom's gate.
 sidebar: { order: 3 }
 ---
 
@@ -12,10 +12,8 @@ pushes: that stays with the code around it, and with you.
 |---|---|
 | **Claude Code** | The `claude` CLI, with Loom's plugin loaded so its session events reach Loom. |
 | **Codex** | The `codex` CLI. |
-| **Native** | Loom itself: a bundle whose capabilities are read, search, edit and run-tests, each through the gate, turning cycles until the tests that cover the change pass. |
 
-The native coder is the strictest: every file it reads or writes is a proposal that Loom validated,
-held to its worktree, and recorded.
+Loom doesn't ship a coder of its own: the coding is the CLI's work, and Loom's part is the gate, the worktree and the record.
 
 ## The dev loop
 
@@ -25,7 +23,6 @@ and a **reviewer** at the end. Each is its own bundle:
 - [`bundle.devloop.yaml`](https://github.com/benja0rtzzz/loom/blob/main/tests/bundles/bundle.devloop.yaml): the parent
 - [`bundle.devloop-worker.yaml`](https://github.com/benja0rtzzz/loom/blob/main/tests/bundles/bundle.devloop-worker.yaml): a worker
 - [`bundle.devloop-reviewer.yaml`](https://github.com/benja0rtzzz/loom/blob/main/tests/bundles/bundle.devloop-reviewer.yaml): a blind reviewer
-- [`bundle.native-coder.yaml`](https://github.com/benja0rtzzz/loom/blob/main/tests/bundles/bundle.native-coder.yaml): the native coder
 
 ## Keeping sessions
 

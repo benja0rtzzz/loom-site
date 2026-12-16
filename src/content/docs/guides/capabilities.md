@@ -4,8 +4,7 @@ description: Declare what an agent may do, bind it to code, and choose who appro
 sidebar: { order: 3 }
 ---
 
-A capability is a typed function the model may propose. The bundle declares it; your code
-implements it.
+A capability is an action the agent may take. The bundle declares it: its name, the shape of its params, its risk and who approves it. Your code implements it in a **handler**, which Loom calls only after the proposal has passed every check.
 
 ```yaml
 capabilities:
@@ -33,23 +32,7 @@ capabilities:
 | `workspace` | Give the handler a folder Loom made, instead of letting anyone choose a path. |
 | `returns` | Optional JSON Schema for the result. |
 
-## Writing a handler
-
-Loom calls the handler with the validated params as keyword arguments, plus `workspace` when the
-capability asks for one. Return something JSON-serializable: it is recorded as the outcome.
-
-```python title="budget_actions.py"
-from pathlib import Path
-
-
-def send_warning(*, message: str, workspace: Path) -> dict:
-    target = workspace / "warning.txt"
-    target.write_text(message)
-    return {"path": str(target)}
-```
-
-The model never chooses where a handler writes. A handler is still your code, though: it can open any
-path its process can, so keep it narrow.
+The `handler` line points at the Python function that does the work. Writing one, and binding a tool from an MCP server instead, is covered in [Handlers](/loom-site/guides/handlers/).
 
 ## Conditions
 
